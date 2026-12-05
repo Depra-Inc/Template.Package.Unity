@@ -1,0 +1,21 @@
+name: Preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only compute the version, do not commit, publish or notify
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    uses: Depra-Inc/Workflows/.github/workflows/preview.yml@main
+    with:
+      dry_run: ${{ inputs.dry_run }}
+    secrets:
+      node_auth_token: ${{ secrets.NPM_AUTH_TOKEN }}
+      discord_webhook: ${{ secrets.DISCORD_WEBHOOK }}
